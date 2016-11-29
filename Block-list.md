@@ -3,3 +3,10 @@
 * Cruxite (block/ore)
 * Perfectly Generic Object
 * Chess Tile
+* Layered Sand
+* Colored Dirt
+* Glowing Logs & Mushrooms
+* Transportalizer
+* Grist Widget
+* Skaian/Sburban Portals/Gates
+* COARSE DIRT!!!!!!!!!!!
