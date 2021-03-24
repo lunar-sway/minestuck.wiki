@@ -1,1 +1,0 @@
-Cruxite is the staple material of this mod, and is used to craft the Computer, the Server Disk, and the Client Disk, making it a requirement for those starting out in the mod. Raw cruxite can be obtained by breaking cruxite ore with a stone or better pick.
