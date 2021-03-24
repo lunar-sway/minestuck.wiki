@@ -1,6 +1,5 @@
 Welcome to the Minestuck wiki!
 
 
-This wiki isn't really updated, and if you don't find what you are looking for, you should check out this one instead: http://minestuck.wikia.com/wiki/Minestuck_Wiki
-
-However, the most important thing that you can find here (but not at the wikia, as I'm writing this) is the page about the Minetweaker 3 support.
+This wiki will be written to help code contributors, as well as potential addon developers, work with the minestuck codebase.
+For a wiki about game mechanics, check out the wikia: http://minestuck.wikia.com/wiki/Minestuck_Wiki
