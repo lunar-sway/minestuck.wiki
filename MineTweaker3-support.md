@@ -1,3 +1,5 @@
+(This no longer exists in the mod for mc 1.14 and onward as the recipe system has changed, and the recipes are now defined in json. For modern versions of minestuck, the correct way to add, change or remove recipes is through a data pack, similarly to how data packs can define regular crafting recipes)
+
 As of Minestuck#128 (for 1.7.10), this mod got support for MineTweaker3. This page is only for describing the things added by this mod and how to use it, and not on how to use MineTweaker3 itself. The wiki for MineTweaker3 can be found [here](http://minetweaker3.powerofbytes.com/wiki/Main_Page).
 
 Note: In older versions of the mod the first letter in grist names had to be in uppercase.
