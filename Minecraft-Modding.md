@@ -1,0 +1,5 @@
+Minecraft is not currently written with an API for modding. Instead, we make use of minecraft forge, which patches in hooks in minecraft's code for mods to use, and generally work towards helping mods do a variety of stuff without these mods directly modifying minecraft's code, while the mods are also generally being compatible with other mods that use forge.
+
+While there are some resources to learn how to accomplish certain things in minecraft modding (such as https://wiki.mcjty.eu/modding or the minecraft forge discord), oftentimes you need to figure stuff out by seeing how minecraft might be doing something similar.
+
+However as part of making parts of minecraft accessible to modders, and still keep general compability between mods, forge provides different means of doing certain things that is not equal to how vanilla does it. Notably, this includes how to use most registries, and defining new network packets. You should typically catch these differences (and also see other useful API-elements) by checking out the docs for minecraft forge: https://mcforge.readthedocs.io/en/latest/
