@@ -16,9 +16,6 @@ A connection can be either active or inactive. Only main connections can be inac
 ## Sessions
 A group of connections form a session. Each connection belongs to one session, and each player may only be part of connections in one session.
 
-When a title or pair of land aspects are generated, it tries to avoid those that already exist within a session.
-Predefined data from the `/sburbpredefine` command is stored in a session.
-
 To support this, sessions may be merged when players from different sessions try to connect. This merge may fail, and if that happens, the players will fail to connect.
 
 Sessions are obtained from the Session Handler, which has two different implementation depending on the `globalSession` config option.
