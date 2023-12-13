@@ -6,6 +6,7 @@ There are several powerful mechanics to Grist Cost recipes that can simplify dat
 
 Here is a simple example of a Grist Cost recipe for beetroot seeds
 ```json 
+
 {
    "type": "minestuck:grist_cost",
    "grist_cost": {
