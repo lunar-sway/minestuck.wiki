@@ -73,9 +73,38 @@ If priority is left unassigned in the recipe file, it is automatically given a p
 ```
 JEI will show all available grist costs.
 
+
+
 ## Combination recipe
+This recipe type is used to create punched captchalogue cards that represent a specific item. The recipe file requires two items, which are combined together in an OR(||) operation or an AND(&&) operation. In game, the actual items are not used and instead the player has to deal with other objects that represent the item instead. Why? Homestuck reasons.
+```json
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:rail"
+  },
+  "input2": {
+    "item": "minecraft:redstone_torch"
+  },
+  "mode": "and",
+  "output": {
+    "item": "minecraft:activator_rail"
+  }
+}
+```
+
+**OR (||) Combination recipe**
+OR recipes
+
+**AND (&&) Combination recipe**
+
+kind of grist(s) and how much of a grist it will cost in order to create an item through alchemy. 
+There are several powerful mechanics to Grist Cost recipes that can simplify datapack creation.
+
+
 
 ## Grist Cost recipe interpreter
+
 
 
 ***
