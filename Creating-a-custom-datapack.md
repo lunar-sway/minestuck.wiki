@@ -48,9 +48,7 @@ For a given item, multiple independent grist costs can be assigned. In an extrem
 }
 ```
 
-If priority is left unassigned in the recipe file, it is automatically given a priority value. The priority per recipe follows the idea that 
-> Fewer matching items -> higher priority
-It uses the following formula:
+If priority is left unassigned in the recipe file, it is automatically given a priority value. The priority per recipe follows the idea that "Fewer matching items -> higher priority". It uses the following formula:
 ```
 100 - (ingredient.getItems().length - 1) * 10
 ```
