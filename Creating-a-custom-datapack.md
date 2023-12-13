@@ -94,12 +94,13 @@ This recipe type is used to create punched captchalogue cards that represent a s
 ```
 
 **OR (||) Combination recipe**
-OR recipes
+In-game, OR recipes work via Punch Designix. The Punch Designix takes a card, and punches it to result in a pattern that is representative of a registered item by typing in the items Captcha Code. If the card being punched was not yet punched, it just makes the item as expected but where the actual OR recipe occurs is when a punched card is punched again with a new Captcha Code. One item ingredient is represented for the recipe by the item encoded in the already punched card and the other item is represented by the present Captcha Code entered into the Punch Designix. If their combination does not result in a valid output, the recipe does not go through and the punched card preserves its existing item, otherwise the value is changed to represent the output item.
 
 **AND (&&) Combination recipe**
+In-game, AND recipes work via Totem Lathe. The Totem Lathe takes 1-2 punched cards and carves an uncarved dowel into a totem which can go on to represent an item for use in the Alchemiter. If there is just 1 punched card it encodes 1:1, but if there are 2 cards then an AND recipe occurs. Each punched card represents one of the item ingredients and the resulting totem represents the output. If their combination does not result in a valid output, the recipe does not go through and the dowel remains uncarved. An already carved dowel cannot be used.
 
-kind of grist(s) and how much of a grist it will cost in order to create an item through alchemy. 
-There are several powerful mechanics to Grist Cost recipes that can simplify datapack creation.
+**Intellibeam Laserstation Tag - Unreadable**
+There is an item tag which determines which items need to be read by the Intellibeam in order for the Captcha Code to be readable. Adding this to a datapack allows for additional gating of items and is useful for modpack balancing.
 
 
 
@@ -113,7 +114,13 @@ There are several powerful mechanics to Grist Cost recipes that can simplify dat
 
 ## Lotus Flower
 
+
 ## Land loot chest
+The loot that shows up on any given Land is dynamic, and is essentially 3 loot tables combined together. All 3 loot tables share certain named loot pools and contribute in an additive fashion. As of writing this, there is only one Land loot table combo used, called "medium_basic". If more types are added, the associated filepath may change. Because they are each done independently, it makes it easy to create loot for newly made Lands or finetune.
+1. General: The loot table whose contents show up in all Lands. Its the only table to date (as of writing) that makes use of the "rare" or "supplies" pools. Can be found in the namespace for Minestuck in the filepath "loot_tables/chests/medium_basic.json"
+2. Title Land Type: Loot table specific to the Title Land Type. Title Land Types include Land Types such as Frogs, Clockwork, or Towers. Can be found in the namespace for Minestuck in the filepath "loot_tables/chests/medium_basic/title/minestuck/"
+3. Terrain Land Type: Loot table specific to the Terrain Land Type. Terrain Land Types include Land Types such as Frost, Heat, or Rainbow. Can be found in the namespace for Minestuck in the filepath "loot_tables/chests/medium_basic/terrain/minestuck/"
+
 
 
 ***
@@ -121,6 +128,7 @@ There are several powerful mechanics to Grist Cost recipes that can simplify dat
 # GENERATION
 
 ## Adding to biome
+
 
 ## Land Extension - (WIP)
 
