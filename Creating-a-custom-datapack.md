@@ -4,7 +4,19 @@
 This recipe type determines what kind of grist(s) and how much of a grist it will cost in order to create an item through alchemy. 
 There are several powerful mechanics to Grist Cost recipes that can simplify datapack creation.
 
-**Automated Grist Costs**
+Here is a simple example of a Grist Cost recipe for beetroot seeds
+`{`
+  `"type": "minestuck:grist_cost",`
+  `"grist_cost": {`
+    `"minestuck:iodine": 2,`
+    `"minestuck:rust": 2`
+  `},`
+  `"ingredient": {`
+    `"item": "minecraft:beetroot_seeds"`
+  `}`
+`}`
+
+**Automated Grist Costs:**
 A Grist Cost recipe can automatically be constructed for items if there is a recipe type to create said item using only other items which themselves have an established grist cost. A simple example is with iron ingots, where iron ingots have a grist cost of 9 rust grist. Since 9 iron nuggets can be made from 1 iron ingot, iron nuggets are automatically given a grist cost of 1 rust grist each. Similarly, a block of iron will cost 81 rust grist because 1 instance can be crafted from 9 ingots. Crafting is not the only recipe type which is automated and it is possible to add support for recipe types from other mods by creating a copy of grist_cost_generation_recipes.json. That file must be placed inside a folder named minestuck that is itself placed inside whatever namespace folder you pick (for Minestucks own data, the path is minestuck/minestuck/grist_cost_generation_recipes.json)
 * crafting_shaped - default interpreter (crafting recipe)
 * crafting_shapeless - default interpreter (crafting recipe)
@@ -13,6 +25,11 @@ A Grist Cost recipe can automatically be constructed for items if there is a rec
 * smithing_transform - smithing interpreter
 * smelting - cooking interpreter (1 tar grist is added to recipe)
 * irradiating - cooking interpreter (1 uranium grist is added to recipe)
+
+**Support of item tags**
+
+**Source Grist Cost**
+
 
 ### Combination recipe
 
