@@ -4,7 +4,7 @@
 This recipe type determines what kind of grist(s) and how much of a grist it will cost in order to create an item through alchemy. 
 There are several powerful mechanics to Grist Cost recipes that can simplify datapack creation.
 
-Here is a simple example of a Grist Cost recipe for beetroot seeds
+Here is a simple example of a Grist Cost recipe for beetroot seeds. One json file is made for each item that is given a grist cost, with the name of the file usually being the registry name of the item (beetroot_seeds.json in this example). However it doesn't have to be the registry name, it will only be important that the name be the same if you want to override the default recipe in which case the file must also have the "minestuck" namespace (creating a file at the following filepath would replace the recipe below with your own version without making a competing recipe: minestuck/recipes/grist_costs/beetroot_seeds.json). In this example, we see a list of elements in the "grist_cost" section alongside a number. It indicates which grist types it will cost and how much (beetroot seeds being worth 2 iodine grist and 2 rust grist). Each grist type + amount is separated by a comma with the last entry not having one.
 ```json
 {
    "type": "minestuck:grist_cost",
@@ -31,6 +31,8 @@ A Grist Cost recipe can automatically be constructed for items if there is a rec
 **Support of item tags**
 
 **Source Grist Cost**
+
+**Multiple grist costs and priority**
 
 
 ### Combination recipe
