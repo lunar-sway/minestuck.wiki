@@ -1,4 +1,8 @@
+There are a lot of general resources available for creating datapacks. The information learned through more general guides remains relevant to datapacks focusing on Minestuck. As a result, some details such as datapack structure will be glossed over. The mod JEI is recommended to help visualize recipes, which will make it obvious if recipes you create have been a success. Some of the JEI addons may be suitable for visualizing other aspects of the datapack.
+To see all of the existing data driven content that can be modified with a datapack, you can use a program like WinRAR or 7Zip to open the archive of a compiled Java file or alternatively you can explore through Github in the generated directory.
+
 # RECIPES
+In Minecraft, creating items is not hard coded and can be edited by datapacks so long as the creation of the item is determined through a recipe. Recipes are what are being used with crafting tables, furnaces, smithing tables, and beyond. As of late, many Minecraft mods have their own kinds of recipe types which makes it simple to add compatibility between mods, change gameplay, or rebalance a modpack. 
 
 ## Grist Cost recipe
 This recipe type determines what kind of grist(s) and how much of a grist it will cost in order to create an item through alchemy. 
@@ -30,6 +34,7 @@ A Grist Cost recipe can automatically be constructed for items if there is a rec
 
 **Support of item tags**
 
+
 **Source Grist Cost**
 Source Grist cost recipe types are an alternative version of Grist Cost recipes that additionally can take in a source item to base a grist cost off of. It includes a section for one or more sources as well as a multiplier value and a section for additive grist values. It is great for providing a grist cost for an item based on one or more ingredients where there is no recipe for the conversion, or its impractical to rely on the recipe. As some examples, the grist cost of ores is equivalent to the average amount of the raw material dropped when the block is mined with the maximum fortune enchantment rounded up plus 4 build grist to account for the cost of the stone tag grist cost. Below is the salmon bucket Source Grist Cost recipe file. It has no added grist, meaning its grist cost is exactly equivalent to that of the salmon item plus the water bucket. The water bucket in turn has a Source Grist Cost recipe of a bucket with the addition of 1 cobalt grist to account for the cost of the added water.
 ```json
@@ -47,7 +52,7 @@ Source Grist cost recipe types are an alternative version of Grist Cost recipes 
 ```
 
 **Multiple grist costs and priority**
-For a given item, multiple independent grist costs can be assigned. In an extreme theoretical example, an item could simultaneously have a grist cost given by default within Minestuck, a cost from a datapack, a cost from smelting, and a cost from a tag. In circumstances where there are multiple costs, Minestuck will only pick one as the version for use in game. It does this through a priority system and via cost. A recipe file will be prioritized over another if the priority value written down is higher. After that, it will try to choose the recipe with the most expensive cost as it has the best chance of remaining balanced (otherwise it could be repeatedly broken down and realchemized/recrafted for a net gain in grist). 
+For a given item, multiple independent grist costs can be assigned. In an extreme theoretical example, an item could simultaneously have a grist cost given by default within Minestuck, a cost from a datapack, a cost from smelting, and a cost from a tag. In circumstances where there are multiple costs, Minestuck will only pick one as the version for use in game. It does this through a priority system and via cost. A recipe file will be prioritized over another if the priority value written down is higher. After that, it will try to choose the recipe with the most expensive cost as it has the best chance of remaining balanced (otherwise it could be repeatedly broken down and realchemized/recrafted for a net gain in grist). Below is a version of the stone tag grist cost recipe modified to include priority.
 
 ```json
 {
@@ -66,7 +71,7 @@ If priority is left unassigned in the recipe file, it is automatically given a p
 ```
 100 - (ingredient.getItems().length - 1) * 10
 ```
-
+JEI will show all available grist costs.
 
 ## Combination recipe
 
