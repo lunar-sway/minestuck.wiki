@@ -1,6 +1,6 @@
-# Recipes
+# RECIPES
 
-### Grist Cost recipe
+## Grist Cost recipe
 This recipe type determines what kind of grist(s) and how much of a grist it will cost in order to create an item through alchemy. 
 There are several powerful mechanics to Grist Cost recipes that can simplify datapack creation.
 
@@ -68,30 +68,30 @@ If priority is left unassigned in the recipe file, it is automatically given a p
 ```
 
 
-### Combination recipe
+## Combination recipe
 
-### Grist Cost recipe interpreter
-
-
-***
-
-# Loot Tables
-
-### Lotus Flower
-
-### Land loot chest
+## Grist Cost recipe interpreter
 
 
 ***
 
-# Generation
+# LOOT TABLES
 
-### Adding to biome
+## Lotus Flower
 
-### Land Extension - (WIP)
+## Land loot chest
+
 
 ***
 
-# Miscellaneous
+# GENERATION
 
-### Boondollar prices
+## Adding to biome
+
+## Land Extension - (WIP)
+
+***
+
+# MISCELLANEOUS
+
+## Boondollar prices
