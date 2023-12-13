@@ -5,8 +5,7 @@ This recipe type determines what kind of grist(s) and how much of a grist it wil
 There are several powerful mechanics to Grist Cost recipes that can simplify datapack creation.
 
 Here is a simple example of a Grist Cost recipe for beetroot seeds
-```json 
-
+```json
 {
    "type": "minestuck:grist_cost",
    "grist_cost": {
@@ -16,7 +15,7 @@ Here is a simple example of a Grist Cost recipe for beetroot seeds
    "ingredient": {
      "item": "minecraft:beetroot_seeds"
    }
- }
+}
 ```
 
 **Automated Grist Costs:**
