@@ -33,6 +33,27 @@ A Grist Cost recipe can automatically be constructed for items if there is a rec
 **Source Grist Cost**
 
 **Multiple grist costs and priority**
+For a given item, multiple independent grist costs can be assigned. In an extreme theoretical example, an item could simultaneously have a grist cost given by default within Minestuck, a cost from a datapack, a cost from smelting, and a cost from a tag. In circumstances where there are multiple costs, Minestuck will only pick one as the version for use in game. It does this through a priority system and via cost. A recipe file will be prioritized over another if the priority value written down is higher. After that, it will try to choose the recipe with the most expensive cost as it has the best chance of remaining balanced (otherwise it could be repeatedly broken down and realchemized/recrafted for a net gain in grist). 
+
+```json
+{
+  "type": "minestuck:grist_cost",
+  "grist_cost": {
+    "minestuck:build": 2
+  },
+  "ingredient": {
+    "tag": "forge:stone"
+  },
+  "priority": 5
+}
+```
+
+If priority is left unassigned in the recipe file, it is automatically given a priority value. The priority per recipe follows the idea that 
+> Fewer matching items -> higher priority
+It uses the following formula:
+```
+100 - (ingredient.getItems().length - 1) * 10
+```
 
 
 ### Combination recipe
