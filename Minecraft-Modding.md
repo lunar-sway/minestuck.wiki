@@ -8,3 +8,5 @@ However as part of making parts of minecraft accessible to modders, and still ke
 There is also a [forge community wiki](https://forge.gemwire.uk/wiki/Main_Page) which is a good alternative to the forge docs.
 
 Forge also has a discord server where you can ask for help with certain things.
+
+# Git and Github best practices
