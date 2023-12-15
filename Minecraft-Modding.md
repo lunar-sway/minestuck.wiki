@@ -10,3 +10,4 @@ There is also a [forge community wiki](https://forge.gemwire.uk/wiki/Main_Page) 
 Forge also has a discord server where you can ask for help with certain things.
 
 # Git and Github best practices
+* Pull Requests can get messed up in different ways. Such as issues with Commit history or being based off of the wrong release branch. When this happens, your first instinct should not be to delete either the Pull Request itself or the branch you have created for it.
