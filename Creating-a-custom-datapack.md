@@ -100,7 +100,7 @@ In-game, OR recipes work via Punch Designix. The Punch Designix takes a card, an
 In-game, AND recipes work via Totem Lathe. The Totem Lathe takes 1-2 punched cards and carves an uncarved dowel into a totem which can go on to represent an item for use in the Alchemiter. If there is just 1 punched card it encodes 1:1, but if there are 2 cards then an AND recipe occurs. Each punched card represents one of the item ingredients and the resulting totem represents the output. If their combination does not result in a valid output, the recipe does not go through and the dowel remains uncarved. An already carved dowel cannot be used.
 
 **Intellibeam Laserstation Tag - Unreadable**
-There is an item tag which determines which items need to be read by the Intellibeam in order for the Captcha Code to be readable. Adding this to a datapack allows for additional gating of items and is useful for modpack balancing.
+The item tag `minestuck:unreadable` determines which items need to be read by the Intellibeam in order for the Captcha Code to be readable. Adding this to a datapack allows for additional gating of items and is useful for modpack balancing.
 
 
 
