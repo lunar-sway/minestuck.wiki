@@ -135,7 +135,7 @@ The loot that shows up on any given Land is dynamic, and is essentially 3 loot t
 Land type extensions can be used to add certain worldgen features, carvers and mob spawns to lands based on land types and biomes.
 Extensions to a land type goes into one datapack file based on the land type that they are for, being `<land-type-namespace>/minestuck/land_type_extension/terrain/<land-type-path>.json` for terrain land types, or `<land-type-namespace>/minestuck/land_type_extension/title/<land-type-path>.json` for title land types.
 
-For example, an extension for frost land types goes into `minestuck/minestuck/land_type_extension/terrain/frost.json`.
+For example, any extensions for the frost land type goes into `minestuck/minestuck/land_type_extension/terrain/frost.json`.
 
 ***
 
