@@ -112,8 +112,7 @@ The item tag with id `minestuck:unreadable` determines which items need to be re
 
 # LOOT TABLES
 
-## Lotus Flower
-
+There's a number of loot tables that Minestuck introduces which can be modified with datapacks, including lotus flower drops and stock for consort stores. You can find the ids for various loot tables introduced by Minestuck [here](https://github.com/lunar-sway/minestuck/blob/1.20.1/src/main/java/com/mraof/minestuck/item/loot/MSLootTables.java).
 
 ## Land loot chest
 The loot that shows up on any given Land is dynamic, and is essentially 3 loot tables combined together. All 3 loot tables share certain named loot pools and contribute in an additive fashion. As of writing this, there is only one Land loot table combo used, called "medium_basic". If more types are added, the associated filepath may change. Because they are each done independently, it makes it easy to create loot for newly made Lands or finetune. As an example they all have the pool called "weapons". If the General table only has an entry in the pool for an iron sword, the relevant Title table only has one for a katana, and the relevant Terrain table only has one for a chainsaw, then if the weapon pool is rolled once then one of those three weapons will end up getting picked. They all essentially are entries into the same pool! The relative chance of any of them getting picked will depend on weight and rarity same as it does for vanilla loot tables.
