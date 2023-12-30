@@ -137,6 +137,69 @@ Extensions to a land type goes into one datapack file based on the land type tha
 
 For example, any extensions for the frost land type goes into `minestuck/minestuck/land_type_extension/terrain/frost.json`.
 
+In the data file, each extension is represented by a json object. The extensions goes into lists under different names depending on the type of extension:
+```json
+{
+  "features": [
+    ...
+  ],
+  "carvers": [
+    ...
+  ],
+  "mob_spawns": [
+    ...
+  ]
+}
+```
+
+Common among all types of extensions is a list of land biome types which the extension will apply to. At the time of writing, the possible biome types are `"normal"`, `"rough"` and `"ocean"`, however more types are expected to be added in the future.
+
+An example of an extension file with a feature extension:
+```json
+{
+  "features": [
+    {
+      "step": "surface_structures",
+      "feature": "minecraft:delta",
+      "biome_types": [ "rough" ]
+    }
+  ]
+}
+```
+The `"feature"` data can either refer to a placed feature by name or contain a placed feature directly.
+
+An example of an extension file with a carver extension:
+```json
+{
+  "carvers": [
+    {
+      "step": "air",
+      "carver": "minecraft:canyon",
+      "biome_types": [ "normal", "rough", "ocean" ]
+    }
+  ]
+}
+```
+Here too, the `"carver"` data can either reference a configured carver or contain a configured carver directly.
+
+An example of an extension file with a mob spawn extension:
+```json
+{
+  "mob_spawns": [
+    {
+      "category": "monster",
+      "spawner_data": {
+        "type": "minecraft:zombie_piglin",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      "biome_types": [ "normal" ]
+    }
+  ]
+}
+```
+
 ***
 
 # MISCELLANEOUS
