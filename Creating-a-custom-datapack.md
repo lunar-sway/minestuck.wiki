@@ -212,7 +212,7 @@ A dialogue json file contains the messages that the npc will say alongside any p
 
 This is the contents of a dialogue file
 - Node
-- - Responses
+ - Responses
 
 
 ## Boondollar prices
