@@ -208,30 +208,47 @@ An example of an extension file with a mob spawn extension:
 
 As of version INSERT_VERSION_HERE, dialogue is data driven. This means that the words and functionality of existing dialogue can be changed and new dialogues can be created. At introduction, only consorts have dialogue. An npc's current dialogue is stored as a resource path to data/[datapack_namespace]/minestuck/dialogue/ and data/[datapack_namespace]/minestuck/selectable_dialogue/. Minestuck's consort dialogue is stored at data/minestuck/minestuck/dialogue/consort/.
 
+### Dialogue
+
 A dialogue json file contains the messages that the npc will say alongside any possible responses the player can make.
 
 This is the contents of a dialogue file
 - Node
-    - Message: A member containing a DialogueMessage object or simply the resource path of the translatable message the npc has
-        - Key: Resource path of the translatable message the npc has
-        - Arguments: A list of Arguments. These are context specific components
-    - Description: An optional
+    - Message: A DialogueMessage object
+    - Responses: An optional member containing a list of Response objects
+        - Message: A DialogueMessage object
+        - Triggers: An optional member containing a list of Trigger objects
+        - Condition: An optional member containing a Condition object
+        - Next Dialogue Path: An optional member containing the resource path of the dialogue that should show up once the response is picked
+        - Hide If Failed: An optional boolean that determines whether the response should show up in the dialogue if the Condition is failed. By default it is true. When false the button with the response message will still show up but it will be grayed out and non-selectable
+        - Fail Tooltip: An optional member containing translatable text describing why a Response cannot be picked while its button is hovered over and hide_if_failed is set to false
+    - Description: An optional member containing translatable text
     - Animation: An optional member containing the resource path for the animation of the npc
     - GUI: An optional member containing the resource path for the texture of the GUI background image, the default value is minestuck:textures/gui/generic_extra_large.png
-    - Responses: An optional member containing a list of Response objects
 
-Arguments:
-- player_name_land: Player username associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player name"
-- land_name: The name of the Land the npc originated from. If that information cannot be found, it is replaced with "Land name"
-- land_title: The Class and Aspect of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player title"
-- land_class: The Class of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player class"
-- land_aspect: The Aspect of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player aspect"
-- land_denizen: The Denizen associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Denizen"
-- entity_sound: An onomatopoeia associated with the npc. If that information cannot be found, it is replaced with the translatable path of "[entity].sound"
-- entity_sound: An alternative onomatopoeia associated with the npc. If that information cannot be found, it is replaced with the translatable path of "[entity].sound.2"
-- entity_type: The name of the npc's entity type.
-- entity_types: The plural form of entity_type. If that information cannot be found, it is replaced with the translatable path of "[entity].plural"
-- player_title: The Class and Aspect of the player in the conversation. If that information cannot be found, it is replaced with just the name of the player.
+
+DialogueMessage: A DialogueMessage object contains a key and arguments, or simply the resource path of the translatable text the npc says
+- Key: Resource path of the translatable text the npc says
+- Arguments: A list of Arguments. These are context specific components that replace a "%s" usage in the translated text. Arguments are ordered and sequential, so if there are several "%s" in the message, it will read through the arguments starting from the top in order to replace each one
+    - player_name_land: Player username associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player name"
+    - land_name: The name of the Land the npc originated from. If that information cannot be found, it is replaced with "Land name"
+    - land_title: The Class and Aspect of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player title"
+    - land_class: The Class of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player class"
+    - land_aspect: The Aspect of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player aspect"
+    - land_denizen: The Denizen associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Denizen"
+    - entity_sound: An onomatopoeia associated with the npc. If that information cannot be found, it is replaced with the translatable text of "[entity].sound"
+    - entity_sound: An alternative onomatopoeia associated with the npc. If that information cannot be found, it is replaced with the translatable text of "[entity].sound.2"
+    - entity_type: The name of the npc's entity type.
+    - entity_types: The plural form of entity_type. If that information cannot be found, it is replaced with the translatable path of "[entity].plural"
+    - player_title: The Class and Aspect of the player in the conversation. If that information cannot be found, it is replaced with just the name of the player.
+
+Condition: A Condition is used to check whether something should be picked, relying on context. There is DeferredRegister of "minestuck:dialogue_condition" which means that it is possible to add new Condition with an addon. There are several subsets of Conditions: the default variety (uses both the npc and player entity for context), Npc specific (a Condition relying on only the npc for context), and List Condition.
+- always_true: Always true when tested
+- first_time_generating: npc specific condition which checks the "has_generated" boolean within the npc's "dialogue" data
+
+### Selectable Dialogue
+
+This is a separate file from the dialogues. While a dialogue compatible npc can be manually coded to have any dialogue, some (consorts) will pick what they will use at random from a list of selectable dialogue.
 
 
 ## Boondollar prices
