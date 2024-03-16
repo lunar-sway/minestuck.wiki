@@ -212,13 +212,13 @@ A dialogue json file contains the messages that the npc will say alongside any p
 
 This is the contents of a dialogue file
 - Node
- - Message: A member containing a DialogueMessage object or simply the resource path of the translatable message the npc has
-  - Key: Resource path of the translatable message the npc has
-  - Arguments: A list of Arguments. These are context specific components
- - Description: An optional
- - Animation: An optional member containing the resource path for the animation of the npc
- - GUI: An optional member containing the resource path for the texture of the GUI background image, the default value is minestuck:textures/gui/generic_extra_large.png
- - Responses: An optional member containing a list of Response objects
+    - Message: A member containing a DialogueMessage object or simply the resource path of the translatable message the npc has
+        - Key: Resource path of the translatable message the npc has
+        - Arguments: A list of Arguments. These are context specific components
+    - Description: An optional
+    - Animation: An optional member containing the resource path for the animation of the npc
+    - GUI: An optional member containing the resource path for the texture of the GUI background image, the default value is minestuck:textures/gui/generic_extra_large.png
+    - Responses: An optional member containing a list of Response objects
 
 Arguments:
 - player_name_land: Player username associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player name"
