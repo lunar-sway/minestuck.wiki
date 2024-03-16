@@ -212,7 +212,7 @@ A dialogue json file contains the messages that the npc will say alongside any p
 
 This is the contents of a dialogue file
 - Node
--  Message: A member containing a DialogueMessage object or simply the resource path of the translatable message the npc has
+ - Message: A member containing a DialogueMessage object or simply the resource path of the translatable message the npc has
   - Key: Resource path of the translatable message the npc has
   - Arguments: A list of Arguments. These are context specific components
  - Description: An optional
