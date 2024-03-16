@@ -212,7 +212,26 @@ A dialogue json file contains the messages that the npc will say alongside any p
 
 This is the contents of a dialogue file
 - Node
- - Responses
+ - Message: A member containing a DialogueMessage object or simply the resource path of the translatable message the npc has
+  - Key: Resource path of the translatable message the npc has
+  - Arguments: A list of Arguments. These are context specific components
+ - Description: An optional
+ - Animation: An optional member containing the resource path for the animation of the npc
+ - GUI: An optional member containing the resource path for the texture of the GUI background image, the default value is minestuck:textures/gui/generic_extra_large.png
+ - Responses: An optional member containing a list of Response objects
+
+Arguments:
+- player_name_land: Player username associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player name"
+- land_name: The name of the Land the npc originated from. If that information cannot be found, it is replaced with "Land name"
+- land_title: The Class and Aspect of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player title"
+- land_class: The Class of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player class"
+- land_aspect: The Aspect of the player associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Player aspect"
+- land_denizen: The Denizen associated with the Land dimension the npc originated from. If that information cannot be found, it is replaced with "Denizen"
+- entity_sound: An onomatopoeia associated with the npc. If that information cannot be found, it is replaced with the translatable path of "[entity].sound"
+- entity_sound: An alternative onomatopoeia associated with the npc. If that information cannot be found, it is replaced with the translatable path of "[entity].sound.2"
+- entity_type: The name of the npc's entity type.
+- entity_types: The plural form of entity_type. If that information cannot be found, it is replaced with the translatable path of "[entity].plural"
+- player_title: The Class and Aspect of the player in the conversation. If that information cannot be found, it is replaced with just the name of the player.
 
 
 ## Boondollar prices
