@@ -204,4 +204,15 @@ An example of an extension file with a mob spawn extension:
 
 # MISCELLANEOUS
 
+## Custom Dialogue [WIP]
+
+As of version INSERT_VERSION_HERE, dialogue is data driven. This means that the words and functionality of existing dialogue can be changed and new dialogues can be created. At introduction, only consorts have dialogue. An npc's current dialogue is stored as a resource path to data/[datapack_namespace]/minestuck/dialogue/ and data/[datapack_namespace]/minestuck/selectable_dialogue/. Minestuck's consort dialogue is stored at data/minestuck/minestuck/dialogue/consort/.
+
+A dialogue json file contains the messages that the npc will say alongside any possible responses the player can make.
+
+This is the contents of a dialogue file
+- Node
+ - Responses
+
+
 ## Boondollar prices
