@@ -244,7 +244,22 @@ DialogueMessage: A DialogueMessage object contains a key and arguments, or alter
 
 Condition: A Condition is used to check whether something should be picked, relying on context. There is DeferredRegister of "minestuck:dialogue_condition" which means that it is possible to add new Condition with an addon. There are several subsets of Conditions: the default variety (uses both the npc and player entity for context), Npc specific (a Condition relying on only the npc for context), and List Condition.
 - always_true: Always true when tested
-- first_time_generating: npc specific condition which checks the "has_generated" boolean within the npc's "dialogue" data
+- first_time_generating: Npc specific condition which checks the "has_generated" boolean within the npc's "dialogue" data
+- is_consort: Npc specific condition which is true if the npc is a consort
+- is_carapacian: Npc specific condition which is true if the npc is a carapacian
+- is_entity_type: Npc specific condition which is true if the npc matches the specified entity type registry name
+    - entity_type: entity type registry name
+- is_any_land: Npc specific condition which is true if the npc is in a Land dimension
+- in_terrain_land_type: Npc specific condition which is true if the npc is in a Land of the specified Terrain Land Type
+    - land_type: terrain land type registry name
+- in_terrain_land_type_tag: Npc specific condition which is true if the npc is in a Land contained in a specified Tag of Terrain Land Type
+    - land_type_tag: terrain land type tag
+- in_title_land_type: Title variant of in_terrain_land_type
+    - land_type: title land type registry name
+- in_terrain_land_type_tag: Title variant of in_terrain_land_type_tag
+    - land_type_tag: title land type tag
+- at_or_above_y: Npc specific condition which is true if the npc is at or above a specified y value
+    - y: double value for minimum height
 
 Trigger: A Trigger is extra code that activates once a response has been picked.
 - set_dialogue: Gives the npc the new base dialogue it was provided. The next time the npc is interacted with, they will use the new dialogue
