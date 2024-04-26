@@ -204,13 +204,13 @@ An example of an extension file with a mob spawn extension:
 
 # MISCELLANEOUS
 
-## Custom Dialogue [WIP]
+## Custom Dialogue
 
-As of version INSERT_VERSION_HERE, dialogue is data driven. This means that the words and functionality of existing dialogue can be changed and new dialogues can be created. At introduction, only consorts have dialogue. An npc's current dialogue is stored as a resource path to data/[datapack_namespace]/minestuck/dialogue/ and data/[datapack_namespace]/minestuck/selectable_dialogue/. Minestuck's consort dialogue is stored at data/minestuck/minestuck/dialogue/consort/.
+As of version 1.20.1-1.12.0.0, dialogue is data driven. This means that the words and functionality of existing dialogue can be changed and new dialogues can be created. As of last updating this, consorts and carapacians have dialogue. Npcs which support dialogue will store their current dialogue option in their nbt as the resource path to a corresponding json file. The easiest way to manipulate this is with the /set_dialogue command which will list all available json files. The resource path mentioned to  and data/[datapack_namespace]/minestuck/selectable_dialogue/. Minestuck's consort dialogue is stored at data/minestuck/minestuck/dialogue/consort/.
 
 ### Dialogue
 
-A dialogue json file contains the messages that the npc will say alongside any possible responses the player can make.
+A dialogue json file contains the messages that the npc will say alongside any possible responses the player can make. The path to dialogue follows this format: `data/[datapack_namespace]/minestuck/dialogue/`. Minestuck's consort dialogue for example is at `data/minestuck/minestuck/dialogue/consort/`.
 
 This is the contents of a dialogue file
 - Node
@@ -286,7 +286,7 @@ Trigger: A Trigger is extra code that activates once a response has been picked.
 
 ### Selectable Dialogue
 
-This is a separate file from the dialogues. While a dialogue compatible npc can be manually coded to have any dialogue, some (consorts) will pick what they will use at random from a list of selectable dialogue.
+This is a separate file from the dialogues. While a dialogue compatible npc can be manually coded to have any dialogue, some (consorts) will pick what they will use at random from a list of selectable dialogue. The path to selectable dialogue follows this format: `data/[datapack_namespace]/minestuck/selectable_dialogue/`.
 
 
 ## Boondollar prices
