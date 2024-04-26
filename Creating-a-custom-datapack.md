@@ -206,7 +206,7 @@ An example of an extension file with a mob spawn extension:
 
 ## Custom Dialogue
 
-As of version 1.20.1-1.12.0.0, dialogue is data driven. This means that the words and functionality of existing dialogue can be changed and new dialogues can be created. As of last updating this, consorts and carapacians have dialogue. Npcs which support dialogue will store their current dialogue option in their nbt as the resource path to a corresponding json file. The easiest way to manipulate this is with the /set_dialogue command which will list all available json files. The resource path mentioned to  and data/[datapack_namespace]/minestuck/selectable_dialogue/. Minestuck's consort dialogue is stored at data/minestuck/minestuck/dialogue/consort/.
+As of version 1.20.1-1.12.0.0, dialogue is data driven. This means that the words and functionality of existing dialogue can be changed and new dialogues can be created. As of last updating this, consorts and carapacians have dialogue. Npcs which support dialogue will store their current dialogue option in their nbt as the resource path to a corresponding json file. The easiest way to manipulate this is with the /set_dialogue command which will list all available json files.
 
 ### Dialogue
 
@@ -242,11 +242,33 @@ DialogueMessage: A DialogueMessage object contains a key and arguments, or alter
     - entity_types: The plural form of entity_type. If that information cannot be found, it is replaced with the translatable path of "[entity].plural"
     - player_title: The Class and Aspect of the player in the conversation. If that information cannot be found, it is replaced with just the name of the player.
 
-An explanation of Conditions and Triggers can be [found here!](https://github.com/lunar-sway/minestuck/wiki/Dialogue-Conditions-and-Triggers)!
+An explanation of Conditions and Triggers can be [found here](https://github.com/lunar-sway/minestuck/wiki/Dialogue-Conditions-and-Triggers)!
 
 ### Selectable Dialogue
 
-This is a separate file from the dialogues. While a dialogue compatible npc can be manually coded to have any dialogue, some (consorts) will pick what they will use at random from a list of selectable dialogue. The path to selectable dialogue follows this format: `data/[datapack_namespace]/minestuck/selectable_dialogue/`.
+This is a separate file from the dialogues. While a dialogue compatible npc can be manually coded to have any dialogue, certain compatible npc will pick what they will use at random from a list of selectable dialogue. As of writing this, consorts have 4 different selectable dialogue, one set for each merchant type. The path to selectable dialogue follows this format: `data/[datapack_namespace]/minestuck/selectable_dialogue/`.
+
+Here are some example selectable dialogues.
+
+book_purpose: This is a more complex selectable dialogue which has a List type Condition. It will only be selected if the npc is a nakagator and if the npc is in a Thought Land.
+`{`
+  `"condition": {`
+    `"type": "minestuck:list",`
+    `"conditions": [`
+      `{`
+        `"type": "minestuck:title_land_type",`
+        `"land_type": "minestuck:thought"`
+      `},`
+      `{`
+        `"type": "minestuck:entity_type",`
+        `"entity_type": "minestuck:nakagator"`
+      `}`
+    `],`
+    `"list_type": "all"`
+  `},`
+  `"dialogue": "minestuck:consort/book_purpose/start.1"`
+`}`
+
 
 
 ## Boondollar prices
