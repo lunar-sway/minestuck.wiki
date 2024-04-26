@@ -226,7 +226,6 @@ This is the contents of a dialogue file
     - Animation: An optional member containing the resource path for the animation of the npc
     - GUI: An optional member containing the resource path for the texture of the GUI background image, the default value is minestuck:textures/gui/generic_extra_large.png
 
-
 DialogueMessage: A DialogueMessage object contains a key and arguments, or alternatively just the resource path of the translatable text the npc says
 - Key: Resource path of the translatable text the npc says
 - Arguments: A list of Arguments. These are context specific components that replace a "%s" usage in the translated text. Arguments are ordered and sequential, so if there are several "%s" in the message, it will read through the arguments starting from the top in order to replace each one
@@ -244,31 +243,111 @@ DialogueMessage: A DialogueMessage object contains a key and arguments, or alter
 
 An explanation of Conditions and Triggers can be [found here](https://github.com/lunar-sway/minestuck/wiki/Dialogue-Conditions-and-Triggers)!
 
+blood_surprise: A simple dialogue with a single node and a translatable message key. There are no Response options or next dialogues.
+```json
+{
+  "node": {
+    "message": "minestuck.dialogue.consort.blood_surprise"
+  }
+}
+```
+
+rap_battle/start: A somewhat complicated dialogue. It has only one node, but two Responses. The first Response will initiate a rap battle and the second is a decline to battle. In the first response, there is some work being done to set up the next dialogue. Not only will that next dialogue be the entry point the next time the player initiates dialogue (determined by `set_as_entrypoint`), but 'set_random_flags' will allow one a few random raps to be picked, each with their own conditioned node. Both Response also have a 'player_message' which will add some additional text to the top of the next dialogue.
+```json
+{
+  "node": {
+    "message": "minestuck.dialogue.consort.rap_battle.start",
+    "responses": [
+      {
+        "message": "minestuck.dialogue.consort.rap_battle.start.accept",
+        "next_dialogue": {
+          "id": "minestuck:consort/rap_battle/raps",
+          "player_message": "minestuck.dialogue.consort.rap_battle.start.accept.reply",
+          "set_as_entrypoint": true
+        },
+        "triggers": [
+          {
+            "type": "minestuck:set_random_flag",
+            "flags": [
+              "rap_a",
+              "rap_b",
+              "rap_c",
+              "rap_d",
+              "rap_e",
+              "rap_f"
+            ],
+            "player_specific": false
+          }
+        ]
+      },
+      {
+        "message": "minestuck.dialogue.consort.rap_battle.start.deny",
+        "next_dialogue": {
+          "id": "minestuck:consort/rap_battle/deny",
+          "player_message": "minestuck.dialogue.consort.rap_battle.start.deny.reply",
+          "set_as_entrypoint": false
+        }
+      }
+    ]
+  }
+}
+```
+
+cult/start: This dialogue is rather simple, but includes an argument in its message. This use allows the cultist to reference the player title (such as Seer of Light).
+```json
+{
+  "node": {
+    "message": {
+      "arguments": [
+        "player_title"
+      ],
+      "key": "minestuck.dialogue.consort.cult.start"
+    },
+    "responses": [
+      {
+        "message": "minestuck.arrow",
+        "next_dialogue": "minestuck:consort/cult/after_invitation"
+      }
+    ]
+  }
+}
+```
+
+
 ### Selectable Dialogue
 
 This is a separate file from the dialogues. While a dialogue compatible npc can be manually coded to have any dialogue, certain compatible npc will pick what they will use at random from a list of selectable dialogue. As of writing this, consorts have 4 different selectable dialogue, one set for each merchant type. The path to selectable dialogue follows this format: `data/[datapack_namespace]/minestuck/selectable_dialogue/`.
 
-Here are some example selectable dialogues.
+book_purpose: This is a more complex selectable dialogue in the `consort` folder which has a List type Condition. It will only be selected if the npc is a nakagator and if the npc is in a Thought Land. Because it is in the consort folder, by default it is only used by consorts with the merchant type of NONE. 
+```json
+{
+  "condition": {
+    "type": "minestuck:list",
+    "conditions": [
+      {
+        "type": "minestuck:title_land_type",
+        "land_type": "minestuck:thought"
+      },
+      {
+        "type": "minestuck:entity_type",
+        "entity_type": "minestuck:nakagator"
+      }
+    ],
+    "list_type": "all"
+  },
+  "dialogue": "minestuck:consort/book_purpose/start.1"
+}
+```
 
-book_purpose: This is a more complex selectable dialogue which has a List type Condition. It will only be selected if the npc is a nakagator and if the npc is in a Thought Land.
-`{`
-  `"condition": {`
-    `"type": "minestuck:list",`
-    `"conditions": [`
-      `{`
-        `"type": "minestuck:title_land_type",`
-        `"land_type": "minestuck:thought"`
-      `},`
-      `{`
-        `"type": "minestuck:entity_type",`
-        `"entity_type": "minestuck:nakagator"`
-      `}`
-    `],`
-    `"list_type": "all"`
-  `},`
-  `"dialogue": "minestuck:consort/book_purpose/start.1"`
-`}`
-
-
+generic: This is a selectable dialogue in the `consort_general_merchant` folder. It's only Condition is that it can always be picked. It is also true for `keep_on_reset` which means the dialogue option will continue being used in the future. Because it is in the consort_general_merchant folder, by default it is only used by consorts with the merchant type of GENERAL.
+```json
+{
+  "condition": {
+    "type": "minestuck:always_true"
+  },
+  "dialogue": "minestuck:consort_general_merchant/generic",
+  "keep_on_reset": true
+}
+```
 
 ## Boondollar prices
