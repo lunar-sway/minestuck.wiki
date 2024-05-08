@@ -17,4 +17,4 @@ So to create a new type of packet, a couple things are needed:
 * An execute function that determines what happens when the packet has arrived.
 * The packet has to be registered in `MSPayloads` to link all these together, and so that the packet type is recognized.
 
-To help implement a packet, `PlayToClientPacket` and `PlayToServerPacket` exists to help implement packets going to the client and server side respectively.
+To help implement a packet, `MSPacket.PlayToClient` and `MSPacket.PlayToServer` exists to help implement packets going to the client and server side respectively.
