@@ -21,7 +21,7 @@ Primary connections determine the shape of the land chain in the session, affect
 
 The `/sburbconnection` command can be used in-game to forcefully create a primary connection between two players, disconnecting any connections that might be in the way.
 
-## Sessions
+# Sessions
 
 A session is a group of players. A player may only belong in at most one session at a time. If two players are connected by either an active connection or a primary connection, then they must both be in the same session.
 
