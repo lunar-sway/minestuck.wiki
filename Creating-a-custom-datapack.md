@@ -351,3 +351,19 @@ generic: This is a selectable dialogue in the `consort_general_merchant` folder.
 ```
 
 ## Boondollar prices
+Consorts can be given a mercantile profession, where they will sell items. The items they sell get updated routinely and is determined by a loot table assigned to them, however the prices for said items are determined by separate files. Each item that appears in the loot table must have an associated boondollar_price file. The price range is impact by reputation.
+The path to boondollar_prices follows this format: `data/[datapack_namespace]/minestuck/boondollar_prices/`
+```json
+{
+  "ingredient": {
+    "item": "supplementaries:bomb"
+  },
+  "range": {
+    "type": "minecraft:uniform",
+    "value": {
+      "min_inclusive": 400,
+      "max_inclusive": 600
+    }
+  }
+}
+```
