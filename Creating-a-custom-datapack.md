@@ -367,3 +367,42 @@ The path to boondollar_prices follows this format: `data/[datapack_namespace]/mi
   }
 }
 ```
+
+## Echeladder
+As of version 1.21.1-1.13.0.0, many components of the Echeladder are data driven. It is possible to determine the number of rungs, the different properties associated with each rung, and experience sources that contribute to it.
+
+### Experience Sources
+Non Minestuck mobs, mob tags, and advancements can all provide experience. Heres an example experience source made by medsal15 which provides experience for killing armor stands. The path to exp_source follows this format: `data/[datapack_namespace]/minestuck/exp_source/`
+```json
+{
+    "type": "minestuck:kill_entity", // For single entities, use "minestuck:kill_entity_tag" for tags, and "minestuck:advancement_earned" for advancements
+    "amount": 25, // Experience granted for killing
+    "entity_type": "minecraft:armor_stand" // target entity, use "entity_type_tag" for tags, and "advancement_id" for advancements
+}
+```
+
+### Rung Bonuses
+Rungs are connected to Minecraft's Attribute system. By default (controlled through `base_attributes.json`) players will increase their maximum health, attack, attack modifier towards underlings, damage reduction from underlings, and fall damage. Each attribute can optionally be made specific to a given Aspect. Heres an example bonus made by medsal15 which provides creative style flight. The effect of an entry is `change_per_rung * rungs + value`. The path to rung_extension follows this format: `data/[datapack_namespace]/minestuck/rung_extension/`
+```json
+{
+    "attributes": [
+        {
+            "attribute": "neoforge:creative_flight", // Attribute to modify
+            "id": "anything", // Id of the modifier, ensure it is unique to prevent conflicts
+            "operation": "add_value", // Attribute operations, see the minecraft wiki for how to use this
+            "value": 0.0, // Base value
+            "change_per_rung": 0.1 // Value per rung to apply to the attribute
+        },
+        // Additionnal entries
+    ]
+}
+```
+
+### Rungs
+Rungs are defined by the file at the following path: `data/[datapack_namespace]/minestuck/config/rungs.json`. The name of each rung can be determined in a resource pack. Here is an example from Medsal15 which renames the first rung ("Sir Dies-a-lot") to "Miss Dies-a-lot": `"echeladder.rung.1": "Miss Dies-a-lot"`
+- background_color: An integer representing the rung's background color. 
+- text_color: Same as above, but for the rung's name.
+- boondollars: Boondollars awared by reaching the rung.
+- exp_requirement: Experience needed to reach the next rung. Do remember that experience gained is lower with higher rungs.
+- grist_capacity: Maximum grist held.
+- rung: Current rung.
