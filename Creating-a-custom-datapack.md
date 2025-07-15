@@ -211,7 +211,7 @@ An example of an extension file with a structure set extension:
       "structure_set": {
         "structures": [
           {
-            "structure": "minecraft:ruined_portals",
+            "structure": "minecraft:ruined_portal",
             "weight": 1
           }
         ],
