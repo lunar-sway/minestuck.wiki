@@ -148,6 +148,9 @@ In the data file, each extension is represented by a json object. The extensions
   ],
   "mob_spawns": [
     ...
+  ],
+  "structure_sets": [
+    ...
   ]
 }
 ```
@@ -195,6 +198,30 @@ An example of an extension file with a mob spawn extension:
         "maxCount": 3
       },
       "biome_types": [ "normal" ]
+    }
+  ]
+}
+```
+
+An example of an extension file with a structure set extension:
+```json
+{
+  "structure_sets": [
+    {
+      "structure_set": {
+        "structures": [
+          {
+            "structure": "minecraft:ruined_portals",
+            "weight": 1
+          }
+        ],
+        "placement": {
+          "type": "minecraft:random_spread",
+          "spacing": 50,
+          "separation": 11,
+          "salt": 91919191
+        }
+      }
     }
   ]
 }
