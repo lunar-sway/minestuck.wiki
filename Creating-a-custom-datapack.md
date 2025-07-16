@@ -202,6 +202,7 @@ An example of an extension file with a mob spawn extension:
   ]
 }
 ```
+Mob spawns use the mobs existing spawning conditions, meaning no mobs of the type will spawn if the biome/light level/block type/etc does not match.
 
 An example of an extension file with a structure set extension:
 ```json
@@ -226,6 +227,7 @@ An example of an extension file with a structure set extension:
   ]
 }
 ```
+Structures individually determine which biomes they can be placed in, so make sure that whatever structures are used include Land biomes. Many structures will determine the biomes they can spawn in using a tag found at `tags/worldgen/biome/has_structure`
 
 ***
 
