@@ -222,12 +222,13 @@ An example of an extension file with a structure set extension:
           "separation": 11,
           "salt": 91919191
         }
-      }
+      },
+      "biome_types": ["normal","rough"]
     }
   ]
 }
 ```
-Structures individually determine which biomes they can be placed in, so make sure that whatever structures are used include Land biomes. Many structures will determine the biomes they can spawn in using a tag found at `tags/worldgen/biome/has_structure`
+Structures individually determine which biomes they can be placed in, so make sure that whatever structures are used include Land biomes. Many structures will determine the biomes they can spawn in using a tag found at `tags/worldgen/biome/has_structure`. This does not replace any existing structure sets, so if you do not want those structures to spawn in their original biomes, that file must be edited too.
 
 ***
 
