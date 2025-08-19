@@ -222,8 +222,7 @@ An example of an extension file with a structure set extension:
           "separation": 11,
           "salt": 91919191
         }
-      },
-      "biome_types": ["normal","rough"]
+      }
     }
   ]
 }
