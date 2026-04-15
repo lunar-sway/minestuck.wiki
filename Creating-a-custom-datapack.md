@@ -87,9 +87,7 @@ This recipe type is used to create punched captchalogue cards that represent a s
     "item": "minecraft:redstone_torch"
   },
   "mode": "and",
-  "output": {
-    "item": "minecraft:activator_rail"
-  }
+  "output": "minecraft:activator_rail"
 }
 ```
 
